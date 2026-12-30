@@ -18,7 +18,7 @@
 
 .note-tag:hover,
 .note-tag:target {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -79,6 +79,11 @@
   font-weight: 600;
 }
 
+/* Keeps the fixed bar from covering whatever a keyboard user has reached. */
+html:has(.draft-bar) {
+  scroll-padding-bottom: 4.5rem;
+}
+
 .draft-bar {
   position: fixed;
   z-index: 10;
@@ -98,6 +103,7 @@
   display: grid;
   min-height: 2.75rem;
   padding: 0 0.875rem;
+  outline-offset: -4px;
   place-items: center;
 }
 

@@ -77,6 +77,14 @@
 }
 
 @media (max-width: 47.99rem) {
+  .header {
+    column-gap: 0.75rem;
+  }
+
+  .header__name {
+    font-size: clamp(1rem, 4.8vw, 1.125rem);
+  }
+
   .header__toggle {
     display: block;
     min-height: 2.75rem;
@@ -142,6 +150,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 1.75rem;
+}
+
+@media (pointer: coarse) {
+  .footer nav a {
+    padding-block: 0.625rem;
+  }
 }
 
 .footer__disclaimer {

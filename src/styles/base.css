@@ -13,6 +13,9 @@
   --rule: oklch(86% 0.025 277);
   --note: oklch(90% 0.16 98);
 
+  /* Focus ring. Dark surfaces switch it to white. */
+  --focus: var(--navy);
+
   --sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
   --serif: "Newsreader Variable", Georgia, serif;
 
@@ -62,7 +65,8 @@ blockquote {
 
 ul,
 ol {
-  list-style: none;
+  /* An empty marker, not `none`, so VoiceOver in Safari still announces lists. */
+  list-style: "";
 }
 
 address {
@@ -105,7 +109,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid currentColor;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -172,6 +176,18 @@ a:hover {
   padding: 1rem 1.25rem;
   border: 2px dashed var(--periwinkle);
   color: var(--ink-soft);
+}
+
+.voting,
+.pillars,
+.support,
+.footer,
+.hero__portrait {
+  --focus: var(--paper);
+}
+
+.pillars__bridge {
+  --focus: var(--navy);
 }
 
 .visually-hidden {

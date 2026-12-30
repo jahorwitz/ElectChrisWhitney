@@ -12,7 +12,7 @@ export const reviewNotes = [
   {
     id: 'portrait',
     title: 'Main photo',
-    ask: 'A waist-up photo of you, looking at the camera, with a plain background so we can cut you out. Navy or purple will look great here.',
+    ask: 'A waist-up photo of you, looking at the camera, with a plain background so I can place you in front of the bridge. Navy or purple will look great here.',
   },
   {
     id: 'intro',
@@ -22,7 +22,7 @@ export const reviewNotes = [
   {
     id: 'inactive',
     title: 'People who haven’t voted in a while',
-    ask: 'You mentioned two years. The state’s rule is five years without voting or updating your record, and even then people can still vote and sign petitions. We used the state’s version. Does your team agree?',
+    ask: 'You mentioned two years. The state’s rule is five years without voting or updating your record, and even then people can still vote and sign petitions. I used the state’s version. Does your team agree?',
   },
   {
     id: 'office-hours',
@@ -37,7 +37,7 @@ export const reviewNotes = [
   {
     id: 'linkedin',
     title: 'LinkedIn',
-    ask: 'Send the link to your profile and we will add a button here.',
+    ask: 'Send me the link to your profile and I’ll add a button here.',
   },
   {
     id: 'family-photo',
@@ -52,12 +52,12 @@ export const reviewNotes = [
   {
     id: 'pillars',
     title: 'Your three pillars',
-    ask: 'The three names are yours. The sentences under them are ours, so change anything that does not sound like you. One real county example for each would make them stronger.',
+    ask: 'The three names are yours. I wrote the sentences under them, so change anything that does not sound like you. One real county example for each would make them stronger.',
   },
   {
     id: 'quotes',
     title: 'Recommendations',
-    ask: 'Pick two or three from LinkedIn, and ask each person if we may use their words and name on a campaign site.',
+    ask: 'Pick two or three from LinkedIn, and ask each person if you can use their words and name on your campaign site.',
   },
   {
     id: 'petition-events',

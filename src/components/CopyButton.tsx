@@ -15,10 +15,14 @@ export function CopyButton({ text, label }: Props) {
   }
 
   return (
-    <button type="button" className="button button--ghost" onClick={copy}>
-      <span aria-live="polite">
-        {result === 'copied' ? 'Copied' : result === 'failed' ? 'Couldn’t copy' : label}
-      </span>
-    </button>
+    <>
+      <button type="button" className="button button--ghost" onClick={copy}>
+        {label}
+      </button>
+      <p className="copy-result" role="status">
+        {result === 'copied' && 'Copied. You can paste it anywhere.'}
+        {result === 'failed' && 'That didn’t work. Please copy it by hand.'}
+      </p>
+    </>
   );
 }

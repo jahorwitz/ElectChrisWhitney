@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { nav, site } from '../content/site.ts';
 
 const links = [
@@ -9,6 +9,18 @@ const links = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      toggle.current?.focus();
+    }
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [open]);
 
   return (
     <header className="header">
@@ -16,6 +28,7 @@ export function Header() {
         {site.committee}
       </a>
       <button
+        ref={toggle}
         type="button"
         className="header__toggle"
         aria-expanded={open}

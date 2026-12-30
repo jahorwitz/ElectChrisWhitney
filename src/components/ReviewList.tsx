@@ -13,7 +13,7 @@ export function ReviewList() {
   return (
     <>
       <section className="review" id="review" aria-labelledby="review-title">
-        <h2 id="review-title">Chris, we need your help with these</h2>
+        <h2 id="review-title">Chris, I need your help with these</h2>
         <p>
           Each number matches a yellow tag on the page. Reply with the number and your answer, such
           as “2: I’d say it this way…”. This list and the tags disappear before the site goes live.
@@ -30,12 +30,12 @@ export function ReviewList() {
           ))}
         </ol>
       </section>
-      <div className="draft-bar">
+      <section className="draft-bar" aria-label="Draft tools">
         <a href="#review">Draft: {reviewNotes.length} notes for Chris</a>
         <button type="button" onClick={toggle}>
           {hidden ? 'Show tags' : 'Hide tags'}
         </button>
-      </div>
+      </section>
     </>
   );
 }

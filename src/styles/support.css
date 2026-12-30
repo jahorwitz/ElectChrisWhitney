@@ -72,6 +72,19 @@
   white-space: nowrap;
 }
 
+/* On the smallest screens, keep the address clear of the stamp. */
+@container (max-width: 19rem) {
+  .envelope address {
+    bottom: 16%;
+    left: 11%;
+  }
+}
+
+.copy-result {
+  min-height: 1.55em;
+  margin-top: -1rem;
+}
+
 .support__details {
   display: grid;
   gap: 1rem;
