@@ -1,0 +1,176 @@
+.hero {
+  --scene: clamp(17rem, 34svh, 21rem);
+
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  min-height: min(100svh, 62rem);
+  overflow: hidden;
+  background: linear-gradient(var(--mist), oklch(91% 0.03 277) 70%);
+  isolation: isolate;
+}
+
+.hero__copy {
+  z-index: 3;
+  /* The bottom space clears the bridge deck, however the scene is scaled. */
+  padding: clamp(6rem, 11cqi, 7.5rem) var(--gutter) calc(max(var(--scene) * 0.54, 17.5cqi) + 2.5rem);
+}
+
+.hero h1 {
+  color: var(--navy);
+}
+
+.hero__name {
+  display: block;
+  margin-left: -0.05em;
+  font-size: clamp(4.25rem, 14.2cqi, 11rem);
+  font-weight: 860;
+  font-stretch: 104%;
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+}
+
+.hero__office {
+  display: block;
+  margin-top: 1.25rem;
+  color: var(--red);
+  font-size: clamp(1.375rem, 3.3cqi, 2.125rem);
+  font-weight: 760;
+  font-stretch: 104%;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hero__intro {
+  max-width: 40ch;
+  margin-top: 1.25rem;
+  font: 460 var(--text-lead) / 1.35 var(--serif);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.hero__scene {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  width: 100%;
+  height: var(--scene);
+  /* On wide screens the hills rise above the drawing's box. */
+  overflow: visible;
+}
+
+.ridge--far {
+  fill: oklch(83% 0.05 280);
+}
+
+.ridge--mid {
+  fill: oklch(70% 0.085 280);
+}
+
+.ridge--near {
+  fill: oklch(54% 0.115 279);
+}
+
+.ridge--ground {
+  fill: var(--navy);
+}
+
+.hero__portrait {
+  position: absolute;
+  z-index: 2;
+  right: clamp(0rem, 4cqi, 4rem);
+  bottom: 0;
+  width: clamp(17rem, 35cqi, 27rem);
+}
+
+.hero__portrait svg {
+  display: block;
+  width: 100%;
+  fill: var(--indigo);
+  stroke: var(--paper);
+  stroke-dasharray: 9 8;
+  stroke-width: 2.5;
+}
+
+.hero__portrait p {
+  position: absolute;
+  inset: auto 12% 14%;
+  color: var(--paper);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+
+@media (min-width: 48rem) {
+  .hero__copy {
+    max-width: 68cqi;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .hero {
+    min-height: 0;
+    padding-bottom: 19rem;
+  }
+
+  .hero__copy {
+    padding-block: 6rem 2rem;
+  }
+
+  .hero__name {
+    font-size: clamp(3.75rem, 21.5cqi, 9rem);
+  }
+
+  .hero__scene {
+    height: 17rem;
+  }
+
+  .hero__portrait {
+    right: 50%;
+    width: 15rem;
+    translate: 50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__name,
+  .hero__office,
+  .hero__intro,
+  .hero__actions {
+    animation: rise 0.9s var(--ease-out) backwards;
+  }
+
+  .hero__office {
+    animation-delay: 0.08s;
+  }
+
+  .hero__intro {
+    animation-delay: 0.16s;
+  }
+
+  .hero__actions {
+    animation-delay: 0.24s;
+  }
+
+  .hero__scene .viaduct__rail {
+    transform-origin: 0 0;
+    animation: lay-track 1.6s 0.3s var(--ease-out) backwards;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes lay-track {
+  from {
+    transform: scaleX(0);
+  }
+}

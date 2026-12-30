@@ -1,0 +1,142 @@
+.voting {
+  background: var(--navy);
+  color: var(--paper);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.voting__inner {
+  container-type: inline-size;
+}
+
+.voting__day {
+  padding: 1.5rem var(--voting-pad);
+  background: var(--red);
+}
+
+.voting__day h2 {
+  font-size: 1.875rem;
+}
+
+.voting__day p {
+  margin-top: 0.5rem;
+}
+
+.voting__inner {
+  --voting-pad: var(--gutter);
+}
+
+.voting__body {
+  display: grid;
+  gap: 1.75rem 3rem;
+  padding: 1.75rem var(--voting-pad) 2.25rem;
+}
+
+@container (min-width: 40rem) {
+  .voting__body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.voting h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.1875rem;
+}
+
+.voting__block .button {
+  width: 100%;
+  margin-top: 0.875rem;
+}
+
+.voting__link {
+  display: block;
+  width: fit-content;
+  padding: 0.375rem 0;
+  font-weight: 600;
+}
+
+.voting__block .button + .voting__link {
+  margin-top: 0.375rem;
+}
+
+.voting address {
+  margin-bottom: 0.375rem;
+}
+
+.voting address a {
+  font-weight: 700;
+}
+
+.dates li {
+  display: grid;
+  grid-template-columns: 7.75rem 1fr;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid oklch(48% 0.1 277);
+}
+
+.dates__when {
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dates__what em {
+  display: block;
+  width: fit-content;
+  margin-top: 0.25rem;
+  padding: 0.0625rem 0.4375rem;
+  border-radius: 2px;
+  background: var(--red);
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dates li[data-status="past"] {
+  color: var(--haze);
+  text-decoration: line-through;
+}
+
+.voting details {
+  padding: 0.5rem 0;
+  border-top: 1px solid oklch(48% 0.1 277);
+}
+
+.voting summary {
+  width: fit-content;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.voting details .dates {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 70rem) {
+  .voting__inner {
+    --voting-pad: 1.625rem;
+
+    position: sticky;
+    /* Taller than the window: let it scroll until its last line shows, then hold. */
+    top: min(0px, calc(100vh - var(--own-height, 100vh)));
+  }
+
+  .voting__body {
+    gap: 1.375rem;
+    padding-block: 1.375rem 4.5rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .voting__link,
+  .voting summary,
+  .voting address a {
+    padding-block: 0.625rem;
+  }
+
+  .voting address a {
+    display: inline-block;
+  }
+}

@@ -1,0 +1,224 @@
+:root {
+  --navy-deep: oklch(20% 0.075 276);
+  --navy: oklch(27% 0.095 276);
+  --indigo: oklch(42% 0.125 277);
+  --periwinkle: oklch(66% 0.09 277);
+  --haze: oklch(84% 0.05 277);
+  --mist: oklch(95.5% 0.014 277);
+  --paper: oklch(99% 0.004 277);
+  --red: oklch(53% 0.205 22);
+  --red-deep: oklch(45% 0.18 22);
+  --ink: oklch(24% 0.05 276);
+  --ink-soft: oklch(40% 0.05 276);
+  --rule: oklch(86% 0.025 277);
+  --note: oklch(90% 0.16 98);
+
+  --sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Newsreader Variable", Georgia, serif;
+
+  --text-small: 0.9375rem;
+  --text-body: 1.125rem;
+  --text-lead: clamp(1.375rem, 1.15rem + 0.7vw, 1.6875rem);
+  --text-h3: 1.3125rem;
+  --text-h2: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);
+
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section: clamp(4rem, 8vw, 7.5rem);
+  --rail: 22.5rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--text-body) / 1.55 var(--sans);
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+address {
+  font-style: normal;
+}
+
+address span {
+  display: block;
+}
+
+h2 {
+  font-size: var(--text-h2);
+  font-weight: 780;
+  font-stretch: 108%;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+p {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.lead {
+  font: 440 var(--text-lead) / 1.38 var(--serif);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  font: 700 1.0625rem / 1.2 var(--sans);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out);
+}
+
+.button--red {
+  background: var(--red);
+  color: var(--paper);
+}
+
+.button--red:hover {
+  background: var(--red-deep);
+}
+
+.button--white {
+  background: var(--paper);
+  color: var(--navy);
+}
+
+.button--white:hover {
+  background: var(--haze);
+}
+
+.button--outline {
+  border-color: var(--navy);
+}
+
+.button--outline:hover {
+  background: var(--navy);
+  color: var(--paper);
+}
+
+.button--ghost {
+  border-color: currentColor;
+}
+
+.button--ghost:hover {
+  background: var(--paper);
+  color: var(--red-deep);
+}
+
+.placeholder {
+  padding: 1rem 1.25rem;
+  border: 2px dashed var(--periwinkle);
+  color: var(--ink-soft);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 20;
+  top: -5rem;
+  left: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--navy);
+  color: var(--paper);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.viaduct__stone {
+  fill: var(--paper);
+}
+
+.viaduct__depth {
+  fill: oklch(74% 0.055 277);
+}
+
+.viaduct__cap {
+  fill: var(--paper);
+}
+
+.viaduct__rail {
+  fill: var(--red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .button {
+    transition: none;
+  }
+}

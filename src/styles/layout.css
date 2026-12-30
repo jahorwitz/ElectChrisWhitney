@@ -1,0 +1,151 @@
+.header {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1.25rem var(--gutter);
+}
+
+.header__name {
+  font-size: 1.125rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.header__nav a {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header__nav a:hover {
+  text-decoration: underline;
+}
+
+.header__nav .header__donate {
+  padding: 0.5rem 1rem;
+  border-radius: 3px;
+  background: var(--navy);
+  color: var(--paper);
+}
+
+.header__toggle {
+  display: none;
+}
+
+.page {
+  position: relative;
+}
+
+@media (min-width: 70rem) {
+  .page main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--rail);
+    grid-template-rows: auto 1fr;
+  }
+
+  .hero,
+  .sections {
+    grid-column: 1;
+  }
+
+  .voting {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .header {
+    right: var(--rail);
+  }
+
+  .header__voting {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .header__toggle {
+    display: block;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 2px solid var(--navy);
+    border-radius: 3px;
+    background: none;
+    color: inherit;
+    font: 700 1rem var(--sans);
+    cursor: pointer;
+  }
+
+  .header__nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem var(--gutter) 1.5rem;
+    background: var(--paper);
+    box-shadow: 0 1.5rem 2rem -1rem oklch(20% 0.075 276 / 0.35);
+  }
+
+  .header__nav[data-open] {
+    display: flex;
+  }
+
+  .header__nav a {
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 1.125rem;
+  }
+
+  .header__nav .header__donate {
+    margin-top: 1rem;
+    padding: 0.875rem;
+    border: 0;
+    text-align: center;
+  }
+}
+
+.footer {
+  display: grid;
+  gap: 1.75rem;
+  padding: clamp(2.5rem, 5vw, 4rem) var(--gutter);
+  background: var(--navy-deep);
+  color: var(--paper);
+}
+
+.footer__name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-stretch: 108%;
+  letter-spacing: -0.015em;
+}
+
+.footer__name span {
+  font-weight: 500;
+}
+
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+}
+
+.footer__disclaimer {
+  justify-self: start;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--periwinkle);
+}

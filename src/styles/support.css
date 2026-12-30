@@ -1,0 +1,98 @@
+.support {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 5vw, 4.5rem);
+  background: var(--red);
+  color: var(--paper);
+}
+
+.support h2 {
+  max-width: 16ch;
+}
+
+.support__give {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+  justify-items: start;
+}
+
+.envelope {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 32rem);
+  aspect-ratio: 1.72;
+  padding: 0.75rem;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--navy) 0 0.875rem,
+    var(--paper) 0.875rem 1.75rem,
+    var(--red-deep) 1.75rem 2.625rem,
+    var(--paper) 2.625rem 3.5rem
+  );
+  box-shadow: 0 1.25rem 2.5rem -1rem oklch(25% 0.12 22 / 0.6);
+  color: var(--ink);
+  rotate: -1.5deg;
+}
+
+.envelope::before {
+  position: absolute;
+  inset: 0.75rem;
+  background: var(--paper);
+  content: "";
+}
+
+.envelope__stamp {
+  position: absolute;
+  top: 1.75rem;
+  right: 1.75rem;
+  width: 17%;
+  padding: 0.3125rem;
+  outline: 2px dotted var(--haze);
+  outline-offset: -1px;
+}
+
+.stamp__sky {
+  fill: var(--haze);
+}
+
+.stamp__ridge {
+  fill: var(--periwinkle);
+}
+
+.stamp__ground {
+  fill: var(--navy);
+}
+
+.envelope address {
+  position: absolute;
+  bottom: 20%;
+  left: 27%;
+  font: 500 clamp(1.125rem, 5.4cqi, 1.75rem) / 1.3 var(--serif);
+  white-space: nowrap;
+}
+
+.support__details {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  justify-items: start;
+}
+
+.support__details p + h3 {
+  margin-top: 1.5rem;
+}
+
+.support__details .button {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 60rem) {
+  .support {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  .support h2 {
+    grid-column: 1 / -1;
+  }
+}
